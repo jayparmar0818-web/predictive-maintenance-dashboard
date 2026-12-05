@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "alert_id": "8cd50ad3-6f1f-4d7d-a16d-2e4d7832d072",
+  "alert_probability": 0.7713257132650229,
+  "model_version": "rf-24h-773e2eb161",
+  "receiver_confirmed": true,
+  "acknowledgement_persisted": true,
+  "recovery_processing": true,
+  "observed": [
+    {
+      "probability": 0.1372403711320395,
+      "temperature": 65.888
+    },
+    {
+      "probability": 0.11412956040715533,
+      "temperature": 77.48
+    },
+    {
+      "probability": 0.3940266311087218,
+      "temperature": 85.114
+    },
+    {
+      "probability": 0.9954790044024677,
+      "temperature": 95.59
+    }
+  ]
+}

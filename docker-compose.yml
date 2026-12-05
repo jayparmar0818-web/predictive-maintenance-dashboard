@@ -1,0 +1,71 @@
+services:
+  init-model:
+    build: .
+    command: ["python", "-c", "from pathlib import Path; from ml.train_model import train; train() if not Path('ml/artifacts/model.joblib').exists() else print('Existing versioned model preserved')"]
+    volumes:
+      - model:/app/ml/artifacts
+      - data:/app/data
+    restart: "no"
+  model:
+    build: .
+    command: ["python", "-m", "uvicorn", "ml.model_server:app", "--host", "0.0.0.0", "--port", "8001"]
+    volumes: ["model:/app/ml/artifacts"]
+    depends_on:
+      init-model: {condition: service_completed_successfully}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/readiness')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+  webhook:
+    build: .
+    command: ["python", "-m", "uvicorn", "webhook_receiver.main:app", "--host", "0.0.0.0", "--port", "8002"]
+    environment:
+      WEBHOOK_DATABASE_PATH: /app/data/webhook.db
+    volumes: ["receipts:/app/data"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8002/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+  backend:
+    build: .
+    environment:
+      MODEL_SERVICE_URL: http://model:8001
+      WEBHOOK_URL: ${WEBHOOK_URL:-http://webhook:8002/webhook}
+      DATABASE_PATH: /app/data/maintenance.db
+      EXTERNAL_SIMULATOR: "true"
+      CORS_ORIGINS: http://localhost:3000,http://127.0.0.1:3000
+    volumes: ["data:/app/data", "model:/app/ml/artifacts"]
+    ports: ["127.0.0.1:8000:8000"]
+    depends_on:
+      model: {condition: service_healthy}
+      webhook: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/readiness')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+    stop_grace_period: 30s
+  simulator:
+    build: .
+    command: ["python", "-m", "simulator.main"]
+    environment:
+      BACKEND_URL: http://backend:8000
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+  frontend:
+    build:
+      context: ./frontend
+    ports: ["127.0.0.1:3000:8080"]
+    depends_on:
+      backend: {condition: service_healthy}
+    restart: unless-stopped
+volumes:
+  model:
+  data:
+  receipts:

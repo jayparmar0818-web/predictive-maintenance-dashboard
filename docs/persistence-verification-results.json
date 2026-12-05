@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "alert_id": "8cd50ad3-6f1f-4d7d-a16d-2e4d7832d072",
+  "status": "acknowledged",
+  "delivery_status": "delivered",
+  "receiver_receipt": true,
+  "persisted_sensor_history": true,
+  "threshold": 0.7
+}

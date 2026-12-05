@@ -1,0 +1,402 @@
+{
+  "model_version": "rf-24h-773e2eb161",
+  "trained_at": "2026-12-05T18:02:19.927606+00:00",
+  "prediction_window_hours": 24,
+  "synthetic_data": true,
+  "algorithm": "RandomForestClassifier",
+  "seed": 42,
+  "window_seconds": 3600,
+  "warmup_samples": 3,
+  "feature_names": [
+    "temperature",
+    "temperature_missing",
+    "temperature_mean",
+    "temperature_std",
+    "temperature_min",
+    "temperature_max",
+    "vibration",
+    "vibration_missing",
+    "vibration_mean",
+    "vibration_std",
+    "vibration_min",
+    "vibration_max",
+    "pressure",
+    "pressure_missing",
+    "pressure_mean",
+    "pressure_std",
+    "pressure_min",
+    "pressure_max",
+    "rpm",
+    "rpm_missing",
+    "rpm_mean",
+    "rpm_std",
+    "rpm_min",
+    "rpm_max",
+    "voltage",
+    "voltage_missing",
+    "voltage_mean",
+    "voltage_std",
+    "voltage_min",
+    "voltage_max",
+    "current",
+    "current_missing",
+    "current_mean",
+    "current_std",
+    "current_min",
+    "current_max",
+    "lubrication_level",
+    "lubrication_level_missing",
+    "lubrication_level_mean",
+    "lubrication_level_std",
+    "lubrication_level_min",
+    "lubrication_level_max",
+    "temperature_rate_per_hour",
+    "vibration_rate_per_hour",
+    "lubrication_level_rate_per_hour",
+    "pressure_fluctuation",
+    "electrical_load",
+    "type_MCH-001",
+    "type_MCH-002",
+    "type_MCH-003",
+    "type_MCH-004",
+    "type_MCH-005",
+    "type_MCH-006",
+    "type_MCH-007",
+    "type_MCH-008",
+    "type_MCH-009",
+    "type_MCH-010"
+  ],
+  "selected_feature_names": [
+    "temperature",
+    "vibration",
+    "pressure",
+    "rpm",
+    "voltage",
+    "current",
+    "lubrication_level",
+    "temperature_missing",
+    "vibration_missing",
+    "pressure_missing",
+    "rpm_missing",
+    "voltage_missing",
+    "current_missing",
+    "lubrication_level_missing"
+  ],
+  "selected_feature_group": "current_and_missing",
+  "selected_min_samples_leaf": 3,
+  "calibration": "none",
+  "dataset_size": 100000,
+  "train_size": 57120,
+  "validation_size": 17120,
+  "test_size": 20000,
+  "temporal_boundaries": {
+    "train_end": "2025-01-20T19:57:00+00:00",
+    "validation_start": "2025-01-21T19:57:00+00:00",
+    "validation_end": "2025-01-27T18:36:00+00:00",
+    "test_start": "2025-01-28T18:36:00+00:00",
+    "purge_hours": 24
+  },
+  "reference_distributions": {
+    "MCH-001": {
+      "temperature": {
+        "mean": 60.174594239675095,
+        "std": 2.014512169349073
+      },
+      "vibration": {
+        "mean": 2.000624243951613,
+        "std": 0.038867665535538255
+      },
+      "pressure": {
+        "mean": 95.05672516389309,
+        "std": 1.8295653915408423
+      },
+      "rpm": {
+        "mean": 1450.392962207105,
+        "std": 28.393884330460235
+      },
+      "voltage": {
+        "mean": 229.99731637279598,
+        "std": 4.3757014554434015
+      },
+      "current": {
+        "mean": 10.007264787314371,
+        "std": 0.19250329867548482
+      },
+      "lubrication_level": {
+        "mean": 90.05261321230459,
+        "std": 1.74132999224978
+      }
+    },
+    "MCH-002": {
+      "temperature": {
+        "mean": 61.64361431437081,
+        "std": 2.0847173427456624
+      },
+      "vibration": {
+        "mean": 2.0800666666666667,
+        "std": 0.040569398238493384
+      },
+      "pressure": {
+        "mean": 97.97983465818761,
+        "std": 1.8897160224573004
+      },
+      "rpm": {
+        "mean": 1485.019074335076,
+        "std": 28.830690922967065
+      },
+      "voltage": {
+        "mean": 229.98654959053684,
+        "std": 4.485573118220837
+      },
+      "current": {
+        "mean": 10.49916306572663,
+        "std": 0.20204785291729324
+      },
+      "lubrication_level": {
+        "mean": 89.95230711525348,
+        "std": 1.7443838577621908
+      }
+    },
+    "MCH-003": {
+      "temperature": {
+        "mean": 63.133484164871454,
+        "std": 1.9047606409832847
+      },
+      "vibration": {
+        "mean": 2.1593157099697886,
+        "std": 0.040987920104397634
+      },
+      "pressure": {
+        "mean": 100.9954236093632,
+        "std": 1.9283788220120683
+      },
+      "rpm": {
+        "mean": 1519.5278748426088,
+        "std": 29.03100710319732
+      },
+      "voltage": {
+        "mean": 229.98057265388496,
+        "std": 4.366283798373897
+      },
+      "current": {
+        "mean": 10.997058230400807,
+        "std": 0.20969109640719175
+      },
+      "lubrication_level": {
+        "mean": 89.99177940065474,
+        "std": 1.6999850028050125
+      }
+    },
+    "MCH-004": {
+      "temperature": {
+        "mean": 64.62931783524303,
+        "std": 2.0717758516141282
+      },
+      "vibration": {
+        "mean": 2.2400399470315606,
+        "std": 0.04243296172230963
+      },
+      "pressure": {
+        "mean": 103.98943137687556,
+        "std": 1.955547317364641
+      },
+      "rpm": {
+        "mean": 1554.9533847682121,
+        "std": 29.637869686621
+      },
+      "voltage": {
+        "mean": 229.9808790482485,
+        "std": 4.352683423188821
+      },
+      "current": {
+        "mean": 11.495970873786407,
+        "std": 0.2184384955334271
+      },
+      "lubrication_level": {
+        "mean": 89.98549768365322,
+        "std": 1.7111527749838353
+      }
+    },
+    "MCH-005": {
+      "temperature": {
+        "mean": 66.10435391191422,
+        "std": 1.8205609056904422
+      },
+      "vibration": {
+        "mean": 2.3213876536751243,
+        "std": 0.04493831896116419
+      },
+      "pressure": {
+        "mean": 106.99740647857891,
+        "std": 2.020789666640617
+      },
+      "rpm": {
+        "mean": 1590.036243144424,
+        "std": 30.476530972825202
+      },
+      "voltage": {
+        "mean": 230.07426508226692,
+        "std": 4.402182323399233
+      },
+      "current": {
+        "mean": 12.001040970772443,
+        "std": 0.23154039827716547
+      },
+      "lubrication_level": {
+        "mean": 90.0116407639979,
+        "std": 1.7164353303667805
+      }
+    },
+    "MCH-006": {
+      "temperature": {
+        "mean": 67.6285777903313,
+        "std": 1.8421682175119027
+      },
+      "vibration": {
+        "mean": 2.4011549369747898,
+        "std": 0.04617349048232633
+      },
+      "pressure": {
+        "mean": 110.06433412073491,
+        "std": 2.1018723792057212
+      },
+      "rpm": {
+        "mean": 1625.4218258811154,
+        "std": 30.924343696195805
+      },
+      "voltage": {
+        "mean": 230.03163347346293,
+        "std": 4.397553086838468
+      },
+      "current": {
+        "mean": 12.509567454068243,
+        "std": 0.23805567163956604
+      },
+      "lubrication_level": {
+        "mean": 90.00684617407309,
+        "std": 1.7310966660713927
+      }
+    },
+    "MCH-007": {
+      "temperature": {
+        "mean": 69.0957965638606,
+        "std": 1.8056259528740917
+      },
+      "vibration": {
+        "mean": 2.4802068704218234,
+        "std": 0.04783278302763603
+      },
+      "pressure": {
+        "mean": 112.99346101609657,
+        "std": 2.1803624247783975
+      },
+      "rpm": {
+        "mean": 1659.6657086792452,
+        "std": 32.119857675999825
+      },
+      "voltage": {
+        "mean": 229.9836711122295,
+        "std": 4.364948141751184
+      },
+      "current": {
+        "mean": 13.00058024691358,
+        "std": 0.25172650644141775
+      },
+      "lubrication_level": {
+        "mean": 90.01324615772235,
+        "std": 1.739946429128168
+      }
+    },
+    "MCH-008": {
+      "temperature": {
+        "mean": 70.63318909850834,
+        "std": 2.139952788702163
+      },
+      "vibration": {
+        "mean": 2.55847161671208,
+        "std": 0.04923356121922144
+      },
+      "pressure": {
+        "mean": 115.96831575358037,
+        "std": 2.236709832552775
+      },
+      "rpm": {
+        "mean": 1694.7653404594041,
+        "std": 32.840260590400845
+      },
+      "voltage": {
+        "mean": 229.97820154862217,
+        "std": 4.385046584340972
+      },
+      "current": {
+        "mean": 13.496033636363636,
+        "std": 0.2625083425738119
+      },
+      "lubrication_level": {
+        "mean": 89.96038755111313,
+        "std": 1.7343128260508143
+      }
+    },
+    "MCH-009": {
+      "temperature": {
+        "mean": 72.15262853779451,
+        "std": 2.195810386042263
+      },
+      "vibration": {
+        "mean": 2.6406188318227595,
+        "std": 0.05105045847340565
+      },
+      "pressure": {
+        "mean": 118.93293053108482,
+        "std": 2.3091772035093134
+      },
+      "rpm": {
+        "mean": 1730.0850128366471,
+        "std": 34.12763327936531
+      },
+      "voltage": {
+        "mean": 229.9052158690176,
+        "std": 4.419306312898673
+      },
+      "current": {
+        "mean": 14.001347540983607,
+        "std": 0.2688722857164131
+      },
+      "lubrication_level": {
+        "mean": 90.00244918032787,
+        "std": 1.7347468314935328
+      }
+    },
+    "MCH-010": {
+      "temperature": {
+        "mean": 73.58533734755552,
+        "std": 1.901733461921475
+      },
+      "vibration": {
+        "mean": 2.7200983139916795,
+        "std": 0.05247596044954717
+      },
+      "pressure": {
+        "mean": 122.01546405085489,
+        "std": 2.3653339940573255
+      },
+      "rpm": {
+        "mean": 1765.18,
+        "std": 34.476321227723126
+      },
+      "voltage": {
+        "mean": 229.94278255151247,
+        "std": 4.354541870614634
+      },
+      "current": {
+        "mean": 14.49603439211391,
+        "std": 0.27900779880993576
+      },
+      "lubrication_level": {
+        "mean": 90.0008867016623,
+        "std": 1.7356451932917052
+      }
+    }
+  },
+  "limitations": "Synthetic academic demonstration. Probabilities are not industrial safety guarantees. Different sampling cadence may change rolling statistics."
+}

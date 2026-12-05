@@ -1,0 +1,58 @@
+[
+  {
+    "feature": "current",
+    "importance": 0.2776571310224556
+  },
+  {
+    "feature": "pressure",
+    "importance": 0.20513186579124393
+  },
+  {
+    "feature": "vibration",
+    "importance": 0.14965534725258378
+  },
+  {
+    "feature": "voltage",
+    "importance": 0.13407774714848805
+  },
+  {
+    "feature": "rpm",
+    "importance": 0.11149053494763794
+  },
+  {
+    "feature": "temperature",
+    "importance": 0.06643857716410667
+  },
+  {
+    "feature": "lubrication_level",
+    "importance": 0.05475604825950402
+  },
+  {
+    "feature": "current_missing",
+    "importance": 0.00028666736585643016
+  },
+  {
+    "feature": "voltage_missing",
+    "importance": 0.00014015019472974605
+  },
+  {
+    "feature": "vibration_missing",
+    "importance": 8.419680998089714e-05
+  },
+  {
+    "feature": "pressure_missing",
+    "importance": 8.319281135328742e-05
+  },
+  {
+    "feature": "rpm_missing",
+    "importance": 8.316987480228004e-05
+  },
+  {
+    "feature": "lubrication_level_missing",
+    "importance": 6.717813181309524e-05
+  },
+  {
+    "feature": "temperature_missing",
+    "importance": 4.819322544418109e-05
+  }
+]
