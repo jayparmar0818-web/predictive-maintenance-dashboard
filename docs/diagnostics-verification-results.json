@@ -2,10 +2,10 @@
   "passed": true,
   "missing_status": "insufficient_data",
   "missing_quality": "missing",
-  "drift_events": 50,
+  "drift_events": 57,
   "websocket_snapshots": [
-    "2026-12-05T18:08:35.966963Z",
-    "2026-12-05T18:08:35.976942Z"
+    "2026-12-05T19:37:17.184021Z",
+    "2026-12-05T19:37:17.194800Z"
   ],
   "reconnect_snapshot_verified": true
 }
